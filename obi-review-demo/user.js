@@ -2,11 +2,11 @@ const db = require("./db");
 
 // Look up a user and check admin rights.
 function findUser(name) {
-  return db.query("SELECT * FROM users WHERE name = '" + name + "'");
+  return db.query("SELECT * FROM users WHERE name = $1", [name]);
 }
 
 function isAdmin(user) {
-  if (user.role = "admin") {
+  if (user.role === "admin") {
     return true;
   }
   return false;
